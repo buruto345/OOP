@@ -1,0 +1,52 @@
+abstract AProduct
+- license: String
+- name: String
+- price: double
+--
++ Aproduct(license: String, name: String, price: double)
++ getters/setters
++ toString(): void
++ abstract calculateCost(): double
++ toString(): void
+
+Medicine extend AProduct
+- lotNumber: String
+--
++ Medicine(license: String, name: String, price: double, lotNumber: String)
++ calculateCost(): double
++ toString(): void
+
+Toy extend AProduct
+- manufacturedCountry: String
+--
++ Toy(license: String, name: String, price: double, manufacturedCountry: String)
++ calculateCost(): double
++ toString(): void
+
+Customer
+- id: String
+- name: String
+- phoneNumber: String
+-- 
++ Customer(id: String, name: String, phoneNumber: String)
++ getters/setters
++ toString(): void
+
+Order
+- products: List<Aproduct>
+- customer: Customer
+- orderedDate: LocalDate
+--
++ Order(customer: Customer, orderedDate: LocalDate)
++ addProduct(): void
++ getTotalPrice(): double
++ generateReceipt(): void
+
+OrderService
++ orders: List<Order>
+// + customers: List<Customer>
+--
++ OrderService()
++ orderProducts(order: Order): void
++ printAllOrders(): void
+

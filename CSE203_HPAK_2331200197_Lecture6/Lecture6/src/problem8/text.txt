@@ -1,0 +1,94 @@
+Restaurant
+-id: String
+-name: String
+-location: String
+-rating: int
+-phoneNumber: String
+-menu: List<MenuItem>
+--
++Restaurant()
++ getters/setters
++ addMenuItem(m: MenuItem): void
++ removeMenuItem(m: MenuItem)
+
+MenuItem
+-id: String
+-name: String
+-price: long
+-unitsOnHand: int
+-decription: String
+--
++MenuItem()
++getters/setters
+
+Customer
+-id: String
+-name: String
+-email: String
+-phoneNumber: String
+-- 
++Customer()
++getters/setters
+
+Order
+-id: String
+-oderDate: LocalDate
+-c: Customer
+-items: Map<MenuItem, Integer>
+--
++Order()
++getters/setters
++addMenuItem(m: MenuItem): void
++removeMenuItem(m: MenuItem): void
++getSubTotal(): double
+
+<<Interface>> 
+PaymentMethod
+--
++pay(amount: double): void
+
+CreditCard
+-cardNumber: String
+-- 
++pay(amount: double): void
+
+COD
++pay(amount: double): void
+
+<<Interface>>
+DeliveryMethod
++process(orderID: String): void
+
+BikeDelivery
++process(orderID: String): void
+
+RocketDelivery
++process(orderID: String): void
+
+<<Interface>>
+Discount
++execute(amount: double): double
+
+FixedDiscount
+-discountAmount: int
+--
++execute(amount: double): double
+
+NoDiscount
++execute(amount: double): double
+
+PercentageDiscount
+-discountPercentage: double
+--
++execute(amount: double): double
+
+OrderService
+-id: String
+-processDate: LocalDate
+-discount: Discount
+-payment: PaymentMethod
+-delivery: DeliveryMethod
+--
++OrderProcessor()
++getters/setters
++process(o: Order): void

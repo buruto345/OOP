@@ -1,0 +1,17 @@
+Product
+- name: String
+- license: String
+- Double: price
+-- 
++ Product(Builder builder)
++ displayInfor(): String
+
+Builder
+- name: String
+- license: String
+- Double: price
+--
++ setName(name: String): Builder
++ setLicense(license: String): Builder
++ setPrice(price: Double): Builder
++ build(): Product
